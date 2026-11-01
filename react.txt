@@ -2,14 +2,14 @@ import { StyleSheet, ScrollView, View, Text, TextInput,TouchableOpacity, Image} 
 import {useState, useRef} from 'react';
 
 export default function App() {
-  const [tela, DefTela] = useState('inicio');
+  const [tela, DefTela] = useState('cadastro');
 
   const usuarioRef = useRef(null);
   const senhaRef = useRef(null);
 
   const num_versao = '1.0.0'
   const usuario_nome = 'Daniel';
-  const num_trabalhos_feitos = 0;
+  const [num_trabalhos, DefNum_trabalhos] = useState(0);
 
   return tela == 'cadastro' ?
     //________Tela de Cadastro
@@ -52,6 +52,11 @@ export default function App() {
         <TouchableOpacity style={[estilos.btn_padrao, {marginHorizontal:'auto', marginTop:'15%'}]} onPress={() => DefTela('inicio')}>
           <Text style={estilos.rotulo}>Conectar ⮕</Text>
         </TouchableOpacity>
+        
+        //________Botão cadastrar
+        <TouchableOpacity style={[estilos.btn_padrao, {marginHorizontal:'auto', marginTop:'5%', backgroundColor:'rgb(97, 90, 180)'}]}>
+          <Text style={estilos.rotulo}>Cadastrar usuário</Text>
+        </TouchableOpacity>
       </ScrollView>
 
     </View>
@@ -72,20 +77,23 @@ export default function App() {
     <View style={estilos.tela}>
       <ScrollView>
         //________Cabeçalho
-        <View>
+        <View style={{width:'90%', marginTop:'10%', marginHorizontal:'auto', aspectRatio:'1/0.25', gap:'5%', justifyContent:'center'}}>
           <Text style={[estilos.paragrafo, {fontSize:22}]}>Olá, {usuario_nome}.</Text>
-          <Text style={estilos.paragrafo}>Você tem {num_trabalhos_feitos} trabalhos concluidos.</Text>
+          <Text style={estilos.paragrafo}>Você tem {num_trabalhos} trabalhos concluidos.</Text>
         </View>
         
-        //________Botão abrir camera
-        <TouchableOpacity style={[estilos.btn_padrao, {width:'25%', aspectRatio:1}]}>
-          <Image source={require('./assets/icon_camera.png')}/>
-        </TouchableOpacity>
-        
-        //________Botão abrir relatorio
-        <TouchableOpacity style={[estilos.btn_padrao, {width:'25%', aspectRatio:1}]}>
-          <Image source={require('./assets/icon_relatorio.png')}/>
-        </TouchableOpacity>
+        //________Menu
+        <View style={{display:'flex', flexDirection:'row', width:'80%', marginTop:'5%', marginHorizontal:'auto', justifyContent:'center', gap:'10%'}}>
+          //________Botão abrir camera
+          <TouchableOpacity style={[estilos.btn_padrao, {width:'30%', aspectRatio:1}]}>
+            <Image source={require('./assets/icon_camera.png')} style={{height:'80%', aspectRatio:1, tintColor:'white'}}/>
+          </TouchableOpacity>
+          
+          //________Botão abrir relatorio
+          <TouchableOpacity style={[estilos.btn_padrao, {width:'30%', aspectRatio:1}]}>
+            <Image source={require('./assets/icon_relatorio.png')} style={{height:'80%', aspectRatio:1, tintColor:'white'}}/>
+          </TouchableOpacity>
+        </View>
 
         //________Botão Voltar
         <TouchableOpacity style={[estilos.btn_padrao, {marginHorizontal:'auto', marginTop:'15%'}]} onPress={() => DefTela('cadastro')}>
@@ -120,7 +128,7 @@ const estilos = StyleSheet.create({
   },
   subtitulo:{
     fontSize:22,
-    color:'rgbrgb(97, 90, 180)',
+    color:'rgb(130, 110, 255)',
   },
   paragrafo:{
     fontSize:18,
@@ -135,7 +143,7 @@ const estilos = StyleSheet.create({
     aspectRatio:'1/0.20',
     alignItems:'center',
     justifyContent:'center',
-    backgroundColor:'rgbrgb(97, 90, 180)',
+    backgroundColor:'rgb(130, 110, 255)',
     borderRadius:20,
   },
   cx_texto:{
