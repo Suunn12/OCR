@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Camera_OCR_ML",
+    "slug": "Camera_OCR_ML",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "O aplicativo precisa acessar a câmera para reconhecer textos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.Camera_OCR_ML",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-build-properties"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3a1e31ef-cc16-4d32-b51e-02a58667fe6d"
+      }
+    }
+  }
+}
